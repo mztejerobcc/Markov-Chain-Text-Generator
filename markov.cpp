@@ -41,7 +41,7 @@ int readWordsFromFile(std::string filename, std::string words[], int maxWords) {
 
     inFile.close();
 
-    return counter;
+    return counter - 1;
 }
 
 // Function 3
@@ -73,7 +73,7 @@ std::string getRandomSuffix(const std::string prefixes[], const std::string suff
     int matchCount = 0;
     for (int i = 0; i < chainSize; i++) {
 
-        cout << i << " " << currentPrefix << " " << prefixes[i] << " Total matches: " << matchCount << endl;
+        // cout << i << " " << currentPrefix << " " << prefixes[i] << " Total matches: " << matchCount << endl;
         
         if (prefixes[i] == currentPrefix) {
             matchCount++;
@@ -81,14 +81,14 @@ std::string getRandomSuffix(const std::string prefixes[], const std::string suff
     }
 
     if (matchCount == 0) {
-        return "";
         cout << "NO WORD FOUND" << endl;
+        return "";
     }
 
     int pick = rand() % matchCount + 1;
-    cout << "matchCount: " << matchCount << " pick: " << pick << endl;
+    // cout << "matchCount: " << matchCount << " pick: " << pick << endl;
     matchCount = 0;
-    cout << "Random Number: " << pick << endl;
+    // cout << "Random Number: " << pick << endl;
     for (int i = 0; i < chainSize; i++) {
         if (prefixes[i] == currentPrefix) {
             matchCount++;
@@ -102,12 +102,15 @@ std::string getRandomSuffix(const std::string prefixes[], const std::string suff
     return "";
 }
 
-/*
+
 // Function 5
 std::string getRandomPrefix(const std::string prefixes[], int chainSize) {
-
+    int index = rand() % chainSize;
+    // cout << "Starting Word Index: " << index << " Word: " << prefixes[index] << " chainSize: " << chainSize << endl;
+    return prefixes[index];
 }
 
+/*
 // Function 6
 std::string generateText(const std::string prefixes[], const std::string suffixes[],
                          int chainSize, int order, int numWords) {
